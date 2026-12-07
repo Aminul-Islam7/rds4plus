@@ -10,10 +10,51 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const TITLE = "NSU RDS4+ | Plan & Rank Sections Before Advising Starts";
+const DESCRIPTION =
+  "Pre-plan your NSU advising with backup sections. Search offered courses, rank faculty, filter by course, day, or time – synced with RDS4.";
+
 export const metadata: Metadata = {
-  title: "RDS4+ | NSU Advising Planner",
-  description: "Course registration and advising tool for North South University students. Browse courses, plan your semester.",
-  keywords: ["NSU", "North South University", "Course Registration", "Advising", "RDS4"],
+  metadataBase: new URL("https://rds4plus.vercel.app"),
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: [
+    "NSU",
+    "North South University",
+    "RDS4",
+    "RDS4+",
+    "NSU RDS4",
+    "RDS4 North South University",
+    "NSU Advising",
+    "NSU Course Advising",
+    "NSU Pre-Advising",
+    "NSU Pre-Advising Tool",
+    "NSU Offered Courses",
+    "NSU Course Schedule",
+    "NSU Section Planner",
+    "NSU Faculty Search",
+    "Course Registration",
+    "Routine Planner",
+  ],
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://rds4plus.vercel.app",
+    siteName: "RDS4+",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.jpg",
+        alt: "RDS4+ NSU Advising Planner preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({

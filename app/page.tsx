@@ -82,7 +82,7 @@ export default function Home() {
             {/* Center: Semester badge + stats — guaranteed mathematically centered on sm+ */}
             <div className="flex items-center justify-center min-w-0">
               {data ? (
-                <div className="flex items-center gap-1.5 sm:gap-2 overflow-hidden">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   {/* Semester selector dropdown — hidden on xs */}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -138,14 +138,20 @@ export default function Home() {
                   </DropdownMenu>
                   {/* Stats pill */}
                   <div className="flex items-center gap-1.5 sm:gap-2 h-7 sm:h-8 rounded-lg bg-slate-100 dark:bg-slate-800/80 px-2 sm:px-2.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0">
-                    <span className="font-bold text-cyan-600 dark:text-cyan-400">{data.meta.uniqueCourses}</span>
-                    <span className="text-slate-500 hidden sm:inline">courses</span>
-                    <div className="h-2.5 w-px bg-slate-300 dark:bg-slate-700/60" />
-                    <span className="font-bold text-violet-600 dark:text-violet-400">{data.meta.totalSections}</span>
-                    <span className="text-slate-500 hidden sm:inline">sections</span>
-                    <div className="h-2.5 w-px bg-slate-300 dark:bg-slate-700/60" />
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{uniqueFacultyCount}</span>
-                    <span className="text-slate-500 hidden sm:inline">faculties</span>
+                    <div className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 leading-none sm:leading-normal">
+                      <span className="font-bold text-cyan-600 dark:text-cyan-400">{data.meta.uniqueCourses}</span>
+                      <span className="text-slate-500 text-[7px] sm:text-xs">courses</span>
+                    </div>
+                    <div className="h-3 sm:h-2.5 w-px bg-slate-300 dark:bg-slate-700/60" />
+                    <div className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 leading-none sm:leading-normal">
+                      <span className="font-bold text-violet-600 dark:text-violet-400">{data.meta.totalSections}</span>
+                      <span className="text-slate-500 text-[7px] sm:text-xs">sections</span>
+                    </div>
+                    <div className="h-3 sm:h-2.5 w-px bg-slate-300 dark:bg-slate-700/60" />
+                    <div className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 leading-none sm:leading-normal">
+                      <span className="font-bold text-emerald-600 dark:text-emerald-400">{uniqueFacultyCount}</span>
+                      <span className="text-slate-500 text-[7px] sm:text-xs">faculties</span>
+                    </div>
                   </div>
                 </div>
               ) : (
@@ -190,7 +196,7 @@ export default function Home() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-3 sm:px-4 py-4 sm:py-6">
+      <main className="mx-auto max-w-7xl px-3 sm:px-4 pt-2 pb-4 sm:pt-3 sm:pb-6">
         <CourseTable />
       </main>
 

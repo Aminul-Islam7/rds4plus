@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, ReactNode } from "react";
+import React, { createContext, useContext, useState, ReactNode } from "react";
 import { useCourseData } from "../hooks/useCourseData";
 import { CourseData } from "../types/course";
 
@@ -19,6 +19,10 @@ interface CourseContextValue {
   refresh: () => Promise<void>;
   /** Switch active semester */
   setSemester: (semesterId: string) => Promise<void>;
+  /** Total page visits across all users */
+  totalVisits: number | null;
+  /** Update total page visits */
+  setTotalVisits: (count: number) => void;
 }
 
 const CourseContext = createContext<CourseContextValue | null>(null);
@@ -29,9 +33,10 @@ interface CourseProviderProps {
 
 export function CourseProvider({ children }: CourseProviderProps) {
   const courseData = useCourseData();
+  const [totalVisits, setTotalVisits] = useState<number | null>(null);
 
   return (
-    <CourseContext.Provider value={courseData}>
+    <CourseContext.Provider value={{ ...courseData, totalVisits, setTotalVisits }}>
       {children}
     </CourseContext.Provider>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useCourses } from "../context/CourseContext";
 
 function EyeIcon({ className }: { className?: string }) {
   return (
@@ -28,6 +29,7 @@ function EyeIcon({ className }: { className?: string }) {
 
 export function OnlineVisitors() {
   const [count, setCount] = useState<number | null>(null);
+  const { setTotalVisits } = useCourses();
 
   useEffect(() => {
     // Persistent visitor ID shared across all tabs of same browser
@@ -55,6 +57,9 @@ export function OnlineVisitors() {
           if (typeof data.count === "number") {
             setCount(data.count);
           }
+          if (typeof data.totalVisits === "number") {
+            setTotalVisits(data.totalVisits);
+          }
         }
       } catch {
         // Silently ignore ping errors
@@ -63,7 +68,7 @@ export function OnlineVisitors() {
 
     // Initial ping on load (snapshot mode - no continuous polling)
     ping();
-  }, []);
+  }, [setTotalVisits]);
 
   return (
     <div
