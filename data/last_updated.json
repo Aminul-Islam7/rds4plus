@@ -1,8 +1,8 @@
 {
-  "scraped_at": "Dec 7, 12:43 PM",
-  "scraped_iso": "2026-12-07T06:43:24.661Z",
-  "synced_at": "07 Dec 2026, 12:40 PM",
+  "scraped_at": "Dec 7, 1:38 PM",
+  "scraped_iso": "2026-12-07T07:38:28.923Z",
+  "synced_at": "07 Dec 2026, 01:35 PM",
   "semester": "Spring 2027",
-  "source": "rds4.northsouth.edu",
-  "total_sections": 4080
+  "source": "local-pc-daemon",
+  "total_sections": 4078
 }

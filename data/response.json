@@ -363,6 +363,17 @@
     "Records": ""
   },
   {
+    "Course": "ACT201",
+    "Section": "35",
+    "Faculty": "TBA",
+    "Time": "RA 06:00 PM - 07:30 PM",
+    "Room": "NAC205",
+    "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
     "Course": "ACT202",
     "Section": "1",
     "Faculty": "SHA1",
@@ -8383,17 +8394,6 @@
   },
   {
     "Course": "CEE214L",
-    "Section": "1",
-    "Faculty": "NMSN",
-    "Time": "S 11:20 AM - 02:30 PM",
-    "Room": "B113",
-    "Seats": "0",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "CEE214L",
     "Section": "2",
     "Faculty": "MFQ",
     "Time": "S 02:40 PM - 05:50 PM",
@@ -8410,17 +8410,6 @@
     "Time": "M 11:20 AM - 02:30 PM",
     "Room": "B113",
     "Seats": "25",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "CEE214L",
-    "Section": "4",
-    "Faculty": "NMSN",
-    "Time": "T 11:20 AM - 02:30 PM",
-    "Room": "B113",
-    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -8476,17 +8465,6 @@
     "Time": "M 02:40 PM - 05:50 PM",
     "Room": "B113",
     "Seats": "25",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "CEE240L",
-    "Section": "5",
-    "Faculty": "MMS4",
-    "Time": "T 09:40 AM - 12:50 PM",
-    "Room": "LAB2",
-    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -8834,17 +8812,6 @@
   },
   {
     "Course": "CEE360L",
-    "Section": "1",
-    "Faculty": "TBA",
-    "Time": "S 08:00 AM - 11:10 AM",
-    "Room": "B118",
-    "Seats": "0",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "CEE360L",
     "Section": "2",
     "Faculty": "AMW",
     "Time": "M 08:00 AM - 11:10 AM",
@@ -8894,17 +8861,6 @@
     "Time": "MW 11:20 AM - 12:50 PM",
     "Room": "NAC991",
     "Seats": "35",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "CEE371L",
-    "Section": "1",
-    "Faculty": "TBA",
-    "Time": "W 11:20 AM - 02:30 PM",
-    "Room": "B117",
-    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -9510,6 +9466,17 @@
     "Time": "ST 08:00 AM - 09:30 AM",
     "Room": "SAC312",
     "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "CHE101",
+    "Section": "42",
+    "Faculty": "LIZN",
+    "Time": "ST 09:40 AM - 11:10 AM",
+    "Room": "OAT602",
+    "Seats": "45",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -11445,7 +11412,7 @@
     "Faculty": "MUO",
     "Time": "ST 09:40 AM - 11:10 AM",
     "Room": "LIB603",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -12688,7 +12655,7 @@
     "Faculty": "Rqn",
     "Time": "RA 11:20 AM - 12:50 PM",
     "Room": "SAC511",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -12699,7 +12666,7 @@
     "Faculty": "Rqn",
     "Time": "RA 02:40 PM - 04:10 PM",
     "Room": "SAC306",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -18056,7 +18023,7 @@
     "Faculty": "Rqn",
     "Time": "ST 04:20 PM - 05:50 PM",
     "Room": "SAC311",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -18419,7 +18386,7 @@
     "Faculty": "Rqn",
     "Time": "RA 11:20 AM - 12:50 PM",
     "Room": "SAC511",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -18430,7 +18397,7 @@
     "Faculty": "Rqn",
     "Time": "RA 02:40 PM - 04:10 PM",
     "Room": "SAC306",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -19211,7 +19178,7 @@
     "Faculty": "Rqn",
     "Time": "RA 11:20 AM - 12:50 PM",
     "Room": "SAC511",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -19222,7 +19189,7 @@
     "Faculty": "Rqn",
     "Time": "RA 02:40 PM - 04:10 PM",
     "Room": "SAC306",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -21737,17 +21704,6 @@
   },
   {
     "Course": "ENG105",
-    "Section": "6",
-    "Faculty": "SDMA",
-    "Time": "ST 11:20 AM - 12:50 PM",
-    "Room": "NAC207",
-    "Seats": "40",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "ENG105",
     "Section": "7",
     "Faculty": "ALZ",
     "Time": "ST 01:00 PM - 02:30 PM",
@@ -21980,7 +21936,7 @@
   {
     "Course": "ENG111",
     "Section": "2",
-    "Faculty": "HMe",
+    "Faculty": "TBA",
     "Time": "ST 08:00 AM - 09:30 AM",
     "Room": "NAC409",
     "Seats": "40",
@@ -22167,7 +22123,7 @@
   {
     "Course": "ENG111",
     "Section": "19",
-    "Faculty": "MaNa",
+    "Faculty": "TBA",
     "Time": "MW 08:00 AM - 09:30 AM",
     "Room": "NAC214",
     "Seats": "35",
@@ -22280,6 +22236,17 @@
     "Faculty": "TSHN",
     "Time": "RA 04:20 PM - 05:50 PM",
     "Room": "NAC514",
+    "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "ENG115",
+    "Section": "20",
+    "Faculty": "SDMA",
+    "Time": "ST 11:20 AM - 12:50 PM",
+    "Room": "NAC207",
     "Seats": "40",
     "Semester": "",
     "Prediction": "",
@@ -22573,11 +22540,11 @@
   },
   {
     "Course": "ENG401",
-    "Section": "1",
-    "Faculty": "HME",
-    "Time": "MW 08:00 AM - 09:30 AM",
+    "Section": "2",
+    "Faculty": "HMe",
+    "Time": "ST 08:00 AM - 09:30 AM",
     "Room": "NAC991",
-    "Seats": "35",
+    "Seats": "40",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -25965,7 +25932,7 @@
     "Faculty": "Rqn",
     "Time": "ST 04:20 PM - 05:50 PM",
     "Room": "SAC311",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -26317,7 +26284,7 @@
     "Faculty": "Rqn",
     "Time": "RA 11:20 AM - 12:50 PM",
     "Room": "SAC511",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -26328,7 +26295,7 @@
     "Faculty": "Rqn",
     "Time": "RA 02:40 PM - 04:10 PM",
     "Room": "SAC306",
-    "Seats": "0",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -34941,6 +34908,17 @@
     "Faculty": "TBA",
     "Time": "RA 06:00 PM - 07:30 PM",
     "Room": "LIB601",
+    "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "MIS107",
+    "Section": "42",
+    "Faculty": "RJM",
+    "Time": "RA 01:00 PM - 02:30 PM",
+    "Room": "SAC205",
     "Seats": "40",
     "Semester": "",
     "Prediction": "",
