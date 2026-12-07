@@ -176,7 +176,7 @@ async function syncCycle() {
       return;
     }
 
-    runGit('git commit -m "chore(data): sync latest RDS4 course data [skip ci] [vercel skip]"');
+    runGit('git -c user.name="Aminul-Islam-Fardin" -c user.email="stephantagodj@gmail.com" commit -m "chore(data): sync latest RDS4 course data [skip ci] [vercel skip]"');
     log("🚀 Pushing to GitHub main...");
     runGit("git push origin main");
     log(`🎉 Successfully updated server with ${courses.length} courses! (Scraped at ${scrapedTime})`);
