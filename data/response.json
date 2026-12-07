@@ -33122,17 +33122,6 @@
   },
   {
     "Course": "MGT368",
-    "Section": "1",
-    "Faculty": "MrA1",
-    "Time": "ST 08:00 AM - 09:30 AM",
-    "Room": "NAC209",
-    "Seats": "40",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "MGT368",
     "Section": "2",
     "Faculty": "Lkk",
     "Time": "MW 01:00 PM - 02:30 PM",
@@ -33313,17 +33302,6 @@
     "Faculty": "MHCw",
     "Time": "ST 02:40 PM - 04:10 PM",
     "Room": "NAC602",
-    "Seats": "40",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "MGT470",
-    "Section": "1",
-    "Faculty": "RAR",
-    "Time": "RA 09:40 AM - 11:10 AM",
-    "Room": "LAB1",
     "Seats": "40",
     "Semester": "",
     "Prediction": "",
@@ -35095,17 +35073,6 @@
     "Faculty": "MTAD",
     "Time": "MW 04:20 PM - 05:50 PM",
     "Room": "NTR302",
-    "Seats": "40",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "MIS410",
-    "Section": "1",
-    "Faculty": "RAR",
-    "Time": "RA 09:40 AM - 11:10 AM",
-    "Room": "LAB1",
     "Seats": "40",
     "Semester": "",
     "Prediction": "",
