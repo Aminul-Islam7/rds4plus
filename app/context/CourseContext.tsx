@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useCourseData } from "../hooks/useCourseData";
 import { CourseData } from "../types/course";
 
@@ -21,8 +21,6 @@ interface CourseContextValue {
   setSemester: (semesterId: string) => Promise<void>;
   /** Total page visits across all users */
   totalVisits: number | null;
-  /** Update total page visits */
-  setTotalVisits: (count: number) => void;
 }
 
 const CourseContext = createContext<CourseContextValue | null>(null);
@@ -35,8 +33,28 @@ export function CourseProvider({ children }: CourseProviderProps) {
   const courseData = useCourseData();
   const [totalVisits, setTotalVisits] = useState<number | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    const recordVisit = async () => {
+      try {
+        const res = await fetch("/api/visitors", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && typeof data.totalVisits === "number") {
+          setTotalVisits(data.totalVisits);
+        }
+      } catch {
+        // Silently ignore visit counter errors
+      }
+    };
+    recordVisit();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
-    <CourseContext.Provider value={{ ...courseData, totalVisits, setTotalVisits }}>
+    <CourseContext.Provider value={{ ...courseData, totalVisits }}>
       {children}
     </CourseContext.Provider>
   );
