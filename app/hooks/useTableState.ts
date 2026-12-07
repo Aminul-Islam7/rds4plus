@@ -13,6 +13,46 @@ export const STORAGE_KEYS = {
   HIDE_HELP: "rds4plus_hide_help",
 };
 
+export const DEFAULT_LEGACY_SEMESTER_ID = "fall-2026";
+export const DEFAULT_LEGACY_SEMESTER_LABEL = "Fall 2026";
+
+export const SEMESTER_SCOPED_KEYS: readonly string[] = [
+  STORAGE_KEYS.STARRED,
+  STORAGE_KEYS.PRIORITIES,
+  STORAGE_KEYS.SAVED_COURSES,
+  STORAGE_KEYS.SAVED_FACULTIES,
+];
+
+export function getSemesterStorageKey(baseKey: string, semesterId: string): string {
+  return `${baseKey}:${semesterId}`;
+}
+
+export function toSemesterId(label: string): string {
+  return label
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/**
+ * Migrate legacy un-scoped localStorage keys to Fall 2026.
+ * Idempotent: moves old keys to `:fall-2026` if not already present, then removes legacy keys.
+ */
+export function migrateLegacyStorageToFall2026(): void {
+  if (typeof window === "undefined") return;
+  for (const baseKey of SEMESTER_SCOPED_KEYS) {
+    const legacyValue = localStorage.getItem(baseKey);
+    if (legacyValue !== null) {
+      const targetKey = getSemesterStorageKey(baseKey, DEFAULT_LEGACY_SEMESTER_ID);
+      if (localStorage.getItem(targetKey) === null) {
+        localStorage.setItem(targetKey, legacyValue);
+      }
+      localStorage.removeItem(baseKey);
+    }
+  }
+}
+
 // Day filter options
 export const DAY_FILTERS = ["ST", "MW", "RA", "S", "T", "M", "W", "R", "A"] as const;
 export type DayFilter = (typeof DAY_FILTERS)[number];
@@ -121,7 +161,7 @@ function saveMap(key: string, map: Map<string, number>) {
 // Default hidden columns
 const DEFAULT_HIDDEN_COLUMNS: ColumnKey[] = ["index"];
 
-export function useTableState(courses: Course[]): TableState {
+export function useTableState(courses: Course[], semesterId: string | null = null): TableState {
   // Search state
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -147,21 +187,44 @@ export function useTableState(courses: Course[]): TableState {
   // Column visibility (persisted)
   const [hiddenColumns, setHiddenColumns] = useState<Set<ColumnKey>>(new Set(DEFAULT_HIDDEN_COLUMNS));
 
-  // Load persisted state on mount
+  // Load global column visibility on mount & migrate legacy storage
   useEffect(() => {
-    setStarredSections(getStoredSet(STORAGE_KEYS.STARRED));
-    setPriorities(getStoredMap(STORAGE_KEYS.PRIORITIES));
-    setSavedCourses(getStoredSet(STORAGE_KEYS.SAVED_COURSES));
-    setSavedFaculties(getStoredSet(STORAGE_KEYS.SAVED_FACULTIES));
-    
+    migrateLegacyStorageToFall2026();
     const storedHiddenColumns = getStoredSet(STORAGE_KEYS.HIDDEN_COLUMNS);
     if (storedHiddenColumns.size === 0) {
-      // Use defaults if nothing stored
       setHiddenColumns(new Set(DEFAULT_HIDDEN_COLUMNS));
     } else {
       setHiddenColumns(storedHiddenColumns as Set<ColumnKey>);
     }
   }, []);
+
+  // Load semester-scoped persisted state when semester changes or storage is imported
+  const loadSemesterState = useCallback((activeSemesterId: string | null) => {
+    if (!activeSemesterId) return;
+    migrateLegacyStorageToFall2026();
+    setStarredSections(getStoredSet(getSemesterStorageKey(STORAGE_KEYS.STARRED, activeSemesterId)));
+    setPriorities(getStoredMap(getSemesterStorageKey(STORAGE_KEYS.PRIORITIES, activeSemesterId)));
+    setSavedCourses(getStoredSet(getSemesterStorageKey(STORAGE_KEYS.SAVED_COURSES, activeSemesterId)));
+    setSavedFaculties(getStoredSet(getSemesterStorageKey(STORAGE_KEYS.SAVED_FACULTIES, activeSemesterId)));
+  }, []);
+
+  useEffect(() => {
+    loadSemesterState(semesterId);
+    setActiveCourseFilters(new Set());
+    setActiveFacultyFilters(new Set());
+  }, [semesterId, loadSemesterState]);
+
+  useEffect(() => {
+    const handleStorageUpdated = () => {
+      loadSemesterState(semesterId);
+      const storedHiddenColumns = getStoredSet(STORAGE_KEYS.HIDDEN_COLUMNS);
+      if (storedHiddenColumns.size > 0) {
+        setHiddenColumns(storedHiddenColumns as Set<ColumnKey>);
+      }
+    };
+    window.addEventListener("rds4plus:storage-updated", handleStorageUpdated);
+    return () => window.removeEventListener("rds4plus:storage-updated", handleStorageUpdated);
+  }, [semesterId, loadSemesterState]);
 
   // Star functions
   const toggleStar = useCallback((courseId: string) => {
@@ -172,10 +235,12 @@ export function useTableState(courses: Course[]): TableState {
       } else {
         newSet.add(courseId);
       }
-      saveSet(STORAGE_KEYS.STARRED, newSet);
+      if (semesterId) {
+        saveSet(getSemesterStorageKey(STORAGE_KEYS.STARRED, semesterId), newSet);
+      }
       return newSet;
     });
-  }, []);
+  }, [semesterId]);
 
   const isStarred = useCallback(
     (courseId: string) => starredSections.has(courseId),
@@ -191,10 +256,12 @@ export function useTableState(courses: Course[]): TableState {
       } else {
         newMap.set(courseId, priority);
       }
-      saveMap(STORAGE_KEYS.PRIORITIES, newMap);
+      if (semesterId) {
+        saveMap(getSemesterStorageKey(STORAGE_KEYS.PRIORITIES, semesterId), newMap);
+      }
       return newMap;
     });
-  }, []);
+  }, [semesterId]);
 
   const getPriority = useCallback(
     (courseId: string) => priorities.get(courseId) || 0,
@@ -204,8 +271,10 @@ export function useTableState(courses: Course[]): TableState {
   const clearPriorities = useCallback(() => {
     const emptyMap = new Map<string, number>();
     setPriorities(emptyMap);
-    saveMap(STORAGE_KEYS.PRIORITIES, emptyMap);
-  }, []);
+    if (semesterId) {
+      saveMap(getSemesterStorageKey(STORAGE_KEYS.PRIORITIES, semesterId), emptyMap);
+    }
+  }, [semesterId]);
 
   // Saved course/faculty functions - normalize for case-insensitivity
   const toggleSavedCourse = useCallback((courseCode: string) => {
@@ -224,10 +293,12 @@ export function useTableState(courses: Course[]): TableState {
       if (!found) {
         newSet.add(courseCode); // Store original case
       }
-      saveSet(STORAGE_KEYS.SAVED_COURSES, newSet);
+      if (semesterId) {
+        saveSet(getSemesterStorageKey(STORAGE_KEYS.SAVED_COURSES, semesterId), newSet);
+      }
       return newSet;
     });
-  }, []);
+  }, [semesterId]);
 
   const toggleSavedFaculty = useCallback((faculty: string) => {
     const normalized = normalizeString(faculty);
@@ -245,10 +316,12 @@ export function useTableState(courses: Course[]): TableState {
       if (!found) {
         newSet.add(faculty); // Store original case
       }
-      saveSet(STORAGE_KEYS.SAVED_FACULTIES, newSet);
+      if (semesterId) {
+        saveSet(getSemesterStorageKey(STORAGE_KEYS.SAVED_FACULTIES, semesterId), newSet);
+      }
       return newSet;
     });
-  }, []);
+  }, [semesterId]);
 
   const removeSavedCourse = useCallback((courseCode: string) => {
     const normalized = normalizeString(courseCode);
@@ -260,7 +333,9 @@ export function useTableState(courses: Course[]): TableState {
           break;
         }
       }
-      saveSet(STORAGE_KEYS.SAVED_COURSES, newSet);
+      if (semesterId) {
+        saveSet(getSemesterStorageKey(STORAGE_KEYS.SAVED_COURSES, semesterId), newSet);
+      }
       return newSet;
     });
     setActiveCourseFilters((prev) => {
@@ -273,7 +348,7 @@ export function useTableState(courses: Course[]): TableState {
       }
       return newSet;
     });
-  }, []);
+  }, [semesterId]);
 
   const removeSavedFaculty = useCallback((faculty: string) => {
     const normalized = normalizeString(faculty);
@@ -285,7 +360,9 @@ export function useTableState(courses: Course[]): TableState {
           break;
         }
       }
-      saveSet(STORAGE_KEYS.SAVED_FACULTIES, newSet);
+      if (semesterId) {
+        saveSet(getSemesterStorageKey(STORAGE_KEYS.SAVED_FACULTIES, semesterId), newSet);
+      }
       return newSet;
     });
     setActiveFacultyFilters((prev) => {
@@ -298,7 +375,7 @@ export function useTableState(courses: Course[]): TableState {
       }
       return newSet;
     });
-  }, []);
+  }, [semesterId]);
 
   // Active filter toggles
   const toggleCourseFilter = useCallback((courseCode: string) => {

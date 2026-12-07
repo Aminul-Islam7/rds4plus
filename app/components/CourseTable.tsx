@@ -968,8 +968,8 @@ const INITIAL_LOAD = 20;
 const LOAD_MORE = 20;
 
 export function CourseTable() {
-  const { data, isLoading, error } = useCourses();
-  const tableState = useTableState(data?.courses || []);
+  const { data, selectedSemester, isLoading, error } = useCourses();
+  const tableState = useTableState(data?.courses || [], selectedSemester);
   
   // Lazy loading state
   const [displayCount, setDisplayCount] = useState(INITIAL_LOAD);
