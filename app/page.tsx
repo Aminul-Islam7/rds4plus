@@ -1,6 +1,7 @@
 "use client";
 
 import { CourseTable } from "./components/CourseTable";
+import { FeedbackButton } from "./components/FeedbackButton";
 import { HelpModal } from "./components/HelpModal";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { UpdateNotification } from "./components/UpdateNotification";
@@ -61,17 +62,17 @@ export default function Home() {
 
   // Shared button class for header action buttons
   const btnClass =
-    "flex items-center justify-center gap-1.5 h-7 sm:h-8 px-2 sm:px-3 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 dark:hover:text-white transition-all cursor-pointer shrink-0";
+    "flex items-center justify-center gap-1.5 h-7 sm:h-8 px-1.5 md:px-3 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 dark:hover:text-white transition-all cursor-pointer shrink-0";
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-gradient-to-br dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-900 dark:text-slate-100">
       {/* Header — single row, balanced with 3-column grid layout */}
       <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/50 shadow-xs dark:shadow-none">
-        <div className="mx-auto max-w-7xl px-3 sm:px-4 py-2.5 sm:py-3">
-          <div className="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <div className="mx-auto max-w-7xl px-2 sm:px-4 py-2 sm:py-3">
+          <div className="grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-1 sm:gap-2">
 
             {/* Left: Text logo + Semester selector */}
-            <div className="flex items-center gap-2 sm:gap-2.5 justify-start shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 justify-start shrink-0">
               <h1 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-none">
                 RDS4<span className="text-cyan-400">+</span>
               </h1>
@@ -81,14 +82,14 @@ export default function Home() {
                     <button
                       type="button"
                       disabled={isRefreshing}
-                      className="hidden sm:inline-flex items-center gap-1.5 h-7 sm:h-8 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 dark:bg-cyan-500/20 dark:hover:bg-cyan-500/30 px-2.5 shrink-0 cursor-pointer transition-colors disabled:opacity-70"
-                      title="Switch semester"
+                      className="inline-flex items-center gap-1.5 h-7 sm:h-8 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 dark:bg-cyan-500/20 dark:hover:bg-cyan-500/30 px-1.5 md:px-2.5 shrink-0 cursor-pointer transition-colors disabled:opacity-70"
+                      title={`Switch semester (${data.meta.semester})`}
                     >
-                      <svg className="h-3 w-3 text-cyan-600 dark:text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="h-3.5 w-3.5 md:h-3 md:w-3 text-cyan-600 dark:text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
-                      <span className="text-cyan-700 dark:text-cyan-300 font-medium text-xs whitespace-nowrap">{data.meta.semester}</span>
-                      <svg className="h-3 w-3 text-cyan-600/80 dark:text-cyan-400/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                      <span className="hidden md:inline text-cyan-700 dark:text-cyan-300 font-medium text-xs whitespace-nowrap">{data.meta.semester}</span>
+                      <svg className="hidden md:block h-3 w-3 text-cyan-600/80 dark:text-cyan-400/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                       </svg>
                     </button>
@@ -129,14 +130,14 @@ export default function Home() {
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
-                <div className="hidden sm:inline-flex h-7 sm:h-8 w-24 rounded-lg bg-slate-200 dark:bg-slate-800/80 animate-pulse shrink-0" />
+                <div className="inline-flex h-7 sm:h-8 w-7 md:w-24 rounded-lg bg-slate-200 dark:bg-slate-800/80 animate-pulse shrink-0" />
               )}
             </div>
 
             {/* Center: Stats — guaranteed mathematically centered on sm+ */}
             <div className="flex items-center justify-center min-w-0">
               {data ? (
-                <div className="flex items-center gap-1.5 sm:gap-2 h-7 sm:h-8 rounded-lg bg-slate-100 dark:bg-slate-800/80 px-2 sm:px-2.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0">
+                <div className="flex items-center gap-1 sm:gap-2 h-7 sm:h-8 rounded-lg bg-slate-100 dark:bg-slate-800/80 px-1.5 sm:px-2.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0">
                   <div className="flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 leading-none sm:leading-normal">
                     <span className="font-bold text-cyan-600 dark:text-cyan-400">{data.meta.uniqueCourses}</span>
                     <span className="text-slate-500 text-[7px] sm:text-xs">courses</span>
@@ -165,7 +166,7 @@ export default function Home() {
                 title="How to use RDS4+"
               >
                 <QuestionMarkCircleIcon className="h-3.5 w-3.5 text-cyan-500 dark:text-cyan-400 shrink-0" />
-                <span className="hidden sm:inline">Help</span>
+                <span className="hidden md:inline">Help</span>
               </button>
 
               <a
@@ -176,8 +177,8 @@ export default function Home() {
                 title="Star RDS4+ on GitHub"
               >
                 <GithubIcon className="h-3.5 w-3.5 shrink-0 self-center" />
-                <span className="hidden sm:inline leading-none self-center">Star</span>
-                <svg className="h-3.5 w-3.5 fill-yellow-400 hidden sm:block shrink-0 self-center" viewBox="0 0 20 20">
+                <span className="hidden md:inline leading-none self-center">Star</span>
+                <svg className="h-3.5 w-3.5 fill-yellow-400 hidden md:block shrink-0 self-center" viewBox="0 0 20 20">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               </a>
@@ -221,6 +222,9 @@ export default function Home() {
 
       {/* Floating Update Notification (if idle > 30m and data changed) */}
       <UpdateNotification />
+
+      {/* Floating Feedback / Bug Report Button */}
+      <FeedbackButton />
     </div>
   );
 }
