@@ -8651,7 +8651,7 @@
     "Faculty": "Mfq",
     "Time": "MW 01:00 PM - 02:30 PM",
     "Room": "SAC204",
-    "Seats": "30",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -8673,7 +8673,7 @@
     "Faculty": "MFQ",
     "Time": "MW 02:40 PM - 04:10 PM",
     "Room": "SAC204",
-    "Seats": "0",
+    "Seats": "30",
     "Semester": "",
     "Prediction": "",
     "Records": ""
