@@ -7,6 +7,7 @@ import { formatTimeDisplay } from "../lib/parser";
 import { useTableState, DAY_FILTERS, DayFilter, ColumnKey } from "../hooks/useTableState";
 import { ExportImportButtons } from "./ExportImportButtons";
 import { ClearPrioritiesModal } from "./ClearPrioritiesModal";
+import { TypewriterPlaceholder } from "./TypewriterPlaceholder";
 
 // Icons as components
 function StarIcon({ filled, className }: { filled: boolean; className?: string }) {
@@ -648,10 +649,11 @@ function SearchBar({
         }`}
       >
         <SearchIcon className="absolute left-4 h-5 w-5 text-slate-400" />
+        {!value && <TypewriterPlaceholder />}
         <input
           ref={inputRef}
           type="text"
-          placeholder="Search by anything. Combine multiple search types with space."
+          aria-label="Search courses by code, faculty, room, day, or time"
           value={value}
           onChange={(e) => {
             onChange(e.target.value);

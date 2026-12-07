@@ -16,7 +16,7 @@ const DropdownMenuContent = React.forwardRef<
     <DropdownMenuPrimitive.Content
       ref={ref}
       sideOffset={sideOffset}
-      className={`z-50 min-w-[10rem] overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-700/70 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl p-1 text-slate-900 dark:text-slate-100 shadow-lg dark:shadow-2xl animate-in fade-in-0 zoom-in-95 ${className}`}
+      className={`z-50 flex flex-col gap-1 min-w-[10rem] overflow-hidden rounded-xl border border-slate-200/80 dark:border-slate-700/70 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl p-1.5 text-slate-900 dark:text-slate-100 shadow-lg dark:shadow-2xl animate-in fade-in-0 zoom-in-95 ${className}`}
       {...props}
     />
   </DropdownMenuPrimitive.Portal>
@@ -29,7 +29,7 @@ const DropdownMenuItem = React.forwardRef<
 >(({ className = "", ...props }, ref) => (
   <DropdownMenuPrimitive.Item
     ref={ref}
-    className={`relative flex cursor-pointer select-none items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium outline-none transition-colors focus:bg-cyan-500/10 focus:text-cyan-700 dark:focus:bg-cyan-500/20 dark:focus:text-cyan-300 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 ${className}`}
+    className={`relative flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 outline-none transition-colors focus:bg-slate-100 focus:text-slate-900 dark:focus:bg-slate-800/80 dark:focus:text-white data-[disabled]:pointer-events-none data-[disabled]:opacity-50 ${className}`}
     {...props}
   />
 ));

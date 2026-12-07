@@ -112,12 +112,16 @@ export default function Home() {
                           <DropdownMenuItem
                             key={sem.id}
                             onSelect={() => setSemester(sem.id)}
-                            className={isActive ? "bg-cyan-500/10 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300" : ""}
+                            className={
+                              isActive
+                                ? "bg-cyan-500/15 text-cyan-700 font-semibold focus:bg-cyan-500/20 focus:text-cyan-800 dark:bg-cyan-500/20 dark:text-cyan-300 dark:focus:bg-cyan-500/25 dark:focus:text-cyan-200"
+                                : ""
+                            }
                           >
                             <span className="flex items-center gap-2">
                               <span>{sem.label}</span>
                               {!sem.isCurrent && (
-                                <span className="text-[10px] font-normal text-slate-400 dark:text-slate-500">
+                                <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                                   Archived
                                 </span>
                               )}
