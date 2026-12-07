@@ -149,7 +149,7 @@ async function syncCycle() {
     scraped_at: scrapedTime,
     scraped_iso: scrapeDate.toISOString(),
     synced_at: cleanSynced,
-    semester: semester || existingLocalMeta?.semester || "Fall 2026",
+    semester: semester || existingLocalMeta?.semester || "Spring 2027",
     source: "local-pc-daemon",
     total_sections: courses.length,
   };

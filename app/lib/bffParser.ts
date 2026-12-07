@@ -30,12 +30,12 @@ export function formatSemesterCode(raw: string): string {
     };
     return `${termMap[termCode]} ${year}`;
   }
-  return trimmed || "Fall 2026";
+  return trimmed || "Spring 2027";
 }
 
 /**
  * Extract semester label from BFF rows.
- * Uses the Semester field of the first row that has it, or falls back to "Fall 2026".
+ * Uses the Semester field of the first row that has it, or falls back to "Spring 2027".
  */
 function extractSemesterFromRows(rows: BffCourseRow[]): string {
   for (const row of rows) {
@@ -43,7 +43,7 @@ function extractSemesterFromRows(rows: BffCourseRow[]): string {
       return formatSemesterCode(row.Semester);
     }
   }
-  return "Fall 2026";
+  return "Spring 2027";
 }
 
 const MONTH_MAP: Record<string, string> = {

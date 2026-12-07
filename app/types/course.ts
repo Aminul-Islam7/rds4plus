@@ -39,6 +39,18 @@ export interface TimeSlot {
 }
 
 /**
+ * Selectable semester option
+ */
+export interface SemesterOption {
+  /** URL/API identifier (e.g., "spring-2027", "fall-2026") */
+  id: string;
+  /** Display label (e.g., "Spring 2027", "Fall 2026") */
+  label: string;
+  /** Whether this is the current active semester */
+  isCurrent?: boolean;
+}
+
+/**
  * Metadata about the data
  */
 export interface DataMeta {
@@ -46,6 +58,12 @@ export interface DataMeta {
   lastUpdated: string;
   /** Semester info extracted from the page */
   semester: string;
+  /** Slug id of the active semester */
+  semesterId?: string;
+  /** Whether this semester is an archived snapshot */
+  isArchived?: boolean;
+  /** Available semesters for dropdown selection */
+  availableSemesters?: SemesterOption[];
   /** Total number of course sections */
   totalSections: number;
   /** Number of unique courses */

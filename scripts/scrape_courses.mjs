@@ -13,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const PROJECT_ROOT = join(__dirname, "..");
 
-const RDS4_URL = "https://rds4.northsouth.ac.bd/offered_courses";
+const RDS4_URL = "https://rds4.northsouth.edu/offered_courses";
 
 // ─── Direct HTTP Fetch Fallback ───────────────────────────────────────────────
 async function tryDirectFetch() {
@@ -159,7 +159,7 @@ async function scrapeWithPlaywright() {
 
       return {
         courses,
-        semester: pageData.semester || "Fall 2026",
+        semester: pageData.semester || "Spring 2027",
         lastSynced: pageData.lastSynced || "",
       };
     }
@@ -298,7 +298,7 @@ async function main() {
     scraped_iso: scrapeDate.toISOString(),
     synced_at: cleanSynced,
     semester: semester,
-    source: "rds4.northsouth.ac.bd",
+    source: "rds4.northsouth.edu",
     total_sections: courses.length,
   };
   writeFileSync(lastUpdatedPath, JSON.stringify(lastUpdated, null, 2), "utf-8");

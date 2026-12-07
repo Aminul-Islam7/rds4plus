@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { parseBffJson } from "@/app/lib/bffParser";
-import { ApiResponse, CourseData } from "@/app/types/course";
+import { CourseData, SemesterOption } from "@/app/types/course";
 import { promises as fs } from "fs";
 import path from "path";
 
 // ─── Config ───────────────────────────────────────────────────────────────────
-const RDS4_URL = "https://rds4.northsouth.ac.bd/offered_courses";
+const RDS4_URL = "https://rds4.northsouth.edu/offered_courses";
+const SEMESTERS_DIR = path.join(process.cwd(), "data", "semesters");
 
 /** Server-side in-memory TTL cache (1 minute so scraper updates appear quickly) */
 const CACHE_TTL_MS = 60 * 1000;
@@ -13,24 +14,200 @@ const CACHE_TTL_MS = 60 * 1000;
 // ─── Cache State ──────────────────────────────────────────────────────────────
 let cachedData: CourseData | null = null;
 let cacheTimestamp = 0;
+const archiveCache = new Map<string, CourseData>();
 
-// ─── Bundled Snapshot Loader (Semester Snapshot) ──────────────────────────────
-async function loadFallbackData(): Promise<CourseData> {
-  const filePath = path.join(process.cwd(), "data", "response.json");
-  const raw = await fs.readFile(filePath, "utf-8");
+// ─── Semester Helpers ─────────────────────────────────────────────────────────
+function toSemesterId(label: string): string {
+  return label
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function getSemesterHintFromName(name: string): string {
+  // "Spring 2027" → "271", "Fall 2026" → "263", "Summer 2026" → "262"
+  const match = name.match(/(Spring|Summer|Fall)\s+(\d{4})/i);
+  if (!match) return "271";
+
+  const yearCode = match[2].slice(2);
+  const termMap: Record<string, string> = {
+    spring: "1",
+    summer: "2",
+    fall: "3",
+  };
+  const termCode = termMap[match[1].toLowerCase()] || "1";
+  return `${yearCode}${termCode}`;
+}
+
+function getSemesterSortKey(label: string): number {
+  const match = label.match(/(Spring|Summer|Fall)\s+(\d{4})/i);
+  if (!match) return 0;
+  const year = parseInt(match[2], 10);
+  const termOrder: Record<string, number> = { spring: 1, summer: 2, fall: 3 };
+  return year * 10 + (termOrder[match[1].toLowerCase()] || 0);
+}
+
+async function getCurrentSemesterLabel(): Promise<string> {
+  try {
+    const luPath = path.join(process.cwd(), "data", "last_updated.json");
+    const luRaw = await fs.readFile(luPath, "utf-8");
+    const lu = JSON.parse(luRaw);
+    if (lu?.semester) return String(lu.semester).trim();
+  } catch {
+    // ignore
+  }
+  return "Spring 2027";
+}
+
+async function getAvailableSemesters(currentLabel: string): Promise<SemesterOption[]> {
+  const currentId = toSemesterId(currentLabel);
+  const options: SemesterOption[] = [
+    { id: currentId, label: currentLabel, isCurrent: true },
+  ];
+
+  try {
+    const entries = await fs.readdir(SEMESTERS_DIR, { withFileTypes: true });
+    const archived: SemesterOption[] = [];
+
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const id = entry.name;
+      if (id === currentId) continue;
+
+      let label = id
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ");
+
+      try {
+        const luPath = path.join(SEMESTERS_DIR, id, "last_updated.json");
+        const luRaw = await fs.readFile(luPath, "utf-8");
+        const lu = JSON.parse(luRaw);
+        if (lu?.semester) label = String(lu.semester).trim();
+      } catch {
+        // fallback to formatted folder name
+      }
+
+      archived.push({ id, label, isCurrent: false });
+    }
+
+    archived.sort((a, b) => getSemesterSortKey(b.label) - getSemesterSortKey(a.label));
+    options.push(...archived);
+  } catch {
+    // data/semesters directory may not exist
+  }
+
+  return options;
+}
+
+// ─── Archived Semester Loader ─────────────────────────────────────────────────
+async function loadArchivedSemester(semesterId: string): Promise<CourseData> {
+  if (!/^[a-z0-9-]+$/i.test(semesterId)) {
+    throw new Error("Invalid semester identifier");
+  }
+
+  const cached = archiveCache.get(semesterId);
+  if (cached) return cached;
+
+  const dir = path.join(SEMESTERS_DIR, semesterId);
+  const responsePath = path.join(dir, "response.json");
+  const raw = await fs.readFile(responsePath, "utf-8");
   const localData = JSON.parse(raw);
 
-  let localLu: any = null;
+  let localLu: Record<string, unknown> | null = null;
   try {
+    const luRaw = await fs.readFile(path.join(dir, "last_updated.json"), "utf-8");
+    localLu = JSON.parse(luRaw);
+  } catch {
+    // metadata optional
+  }
+
+  const semesterName =
+    (typeof localLu?.semester === "string" && localLu.semester) ||
+    semesterId
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+
+  const updateTime =
+    (typeof localLu?.scraped_at === "string" && localLu.scraped_at) ||
+    (typeof localLu?.scraped_iso === "string" && localLu.scraped_iso) ||
+    (typeof localLu?.synced_at === "string" && localLu.synced_at) ||
+    undefined;
+
+  const parsed = parseBffJson(
+    localData,
+    updateTime,
+    getSemesterHintFromName(semesterName)
+  );
+  archiveCache.set(semesterId, parsed);
+  return parsed;
+}
+
+// ─── Fallback: remote GitHub or bundled JSON (kept fresh by local daemon & Actions) ──
+async function loadFallbackData(): Promise<CourseData> {
+  let localData: unknown = null;
+  let localLu: Record<string, unknown> | null = null;
+
+  try {
+    const filePath = path.join(process.cwd(), "data", "response.json");
+    const raw = await fs.readFile(filePath, "utf-8");
+    localData = JSON.parse(raw);
+
     const luPath = path.join(process.cwd(), "data", "last_updated.json");
     const luRaw = await fs.readFile(luPath, "utf-8");
     localLu = JSON.parse(luRaw);
   } catch {
-    // metadata file optional
+    // Bundled files missing or error reading
   }
 
-  const updateTime = localLu?.scraped_at || localLu?.scraped_iso || localLu?.synced_at;
-  return parseBffJson(localData, updateTime, "263");
+  // Check GitHub raw for newer scrape (important on Vercel between deployments)
+  try {
+    const ghLuRes = await fetch(
+      `https://raw.githubusercontent.com/Aminul-Islam7/rds4plus/main/data/last_updated.json?_t=${Date.now()}`,
+      {
+        cache: "no-store",
+        headers: { "User-Agent": "Mozilla/5.0 RDS4Plus" },
+        signal: AbortSignal.timeout(6000),
+      }
+    );
+    if (ghLuRes.ok) {
+      const ghLu = await ghLuRes.json();
+      const ghIso = new Date(ghLu.scraped_iso || 0).getTime();
+      const localIso = new Date((localLu?.scraped_iso as string) || 0).getTime();
+
+      if (ghIso >= localIso || !localData) {
+        const ghDataRes = await fetch(
+          `https://raw.githubusercontent.com/Aminul-Islam7/rds4plus/main/data/response.json?_t=${Date.now()}`,
+          {
+            cache: "no-store",
+            headers: { "User-Agent": "Mozilla/5.0 RDS4Plus" },
+            signal: AbortSignal.timeout(10000),
+          }
+        );
+        if (ghDataRes.ok) {
+          const ghData = await ghDataRes.json();
+          const updateTime = ghLu?.scraped_at || ghLu?.scraped_iso || ghLu?.synced_at;
+          const semHint = getSemesterHintFromName(ghLu?.semester || "Spring 2027");
+          return parseBffJson(ghData, updateTime, semHint);
+        }
+      }
+    }
+  } catch (err) {
+    console.warn("[courses] GitHub raw fetch error:", err);
+  }
+
+  if (localData && Array.isArray(localData)) {
+    const updateTime =
+      (localLu?.scraped_at as string) ||
+      (localLu?.scraped_iso as string) ||
+      (localLu?.synced_at as string);
+    const semHint = getSemesterHintFromName((localLu?.semester as string) || "Spring 2027");
+    return parseBffJson(localData, updateTime, semHint);
+  }
+
+  throw new Error("No course data available locally or from GitHub");
 }
 
 // ─── Parse courses from RDS4 HTML ─────────────────────────────────────────────
@@ -53,17 +230,14 @@ interface RDS4ParseResult {
 function parseRDS4HTML(html: string): RDS4ParseResult {
   const courses: RDS4ParseResult["courses"] = [];
 
-  // Extract semester from page title
   const semesterMatch = html.match(
     /Offered Course List\s*(?:&mdash;|—)\s*(.+?)<\/h1>/i
   );
   const semester = semesterMatch ? semesterMatch[1].trim() : "";
 
-  // Extract "Last Synced" timestamp
   const syncMatch = html.match(/Last Synced:\s*(.+?)(?:\s*<|$)/im);
   const lastSynced = syncMatch ? syncMatch[1].trim() : "";
 
-  // Find <tbody> content
   const tbodyMatch = html.match(/<tbody>([\s\S]*?)<\/tbody>/i);
   if (!tbodyMatch) {
     throw new Error("Could not find <tbody> in RDS4 HTML");
@@ -83,7 +257,6 @@ function parseRDS4HTML(html: string): RDS4ParseResult {
       cells.push(tdMatch[1].trim());
     }
 
-    // 7 columns: #, Course, Section, Faculty, Time, Room, Seats
     if (cells.length >= 7) {
       const course = cells[1].trim();
       const section = cells[2].trim();
@@ -111,22 +284,6 @@ function parseRDS4HTML(html: string): RDS4ParseResult {
   return { courses, lastSynced, semester };
 }
 
-// ─── Extract semester code from semester string ───────────────────────────────
-function getSemesterHintFromName(name: string): string {
-  // "Fall 2026" → "263", "Summer 2026" → "262", "Spring 2026" → "261"
-  const match = name.match(/(Spring|Summer|Fall)\s+(\d{4})/i);
-  if (!match) return "263";
-
-  const yearCode = match[2].slice(2); // "2026" → "26"
-  const termMap: Record<string, string> = {
-    spring: "1",
-    summer: "2",
-    fall: "3",
-  };
-  const termCode = termMap[match[1].toLowerCase()] || "3";
-  return `${yearCode}${termCode}`;
-}
-
 // ─── Live fetch from RDS4 ─────────────────────────────────────────────────────
 async function fetchLiveData(): Promise<CourseData> {
   const res = await fetch(RDS4_URL, {
@@ -143,7 +300,7 @@ async function fetchLiveData(): Promise<CourseData> {
   }
 
   const html = await res.text();
-  const { courses, lastSynced, semester } = parseRDS4HTML(html);
+  const { courses, semester } = parseRDS4HTML(html);
 
   if (courses.length === 0) {
     throw new Error("RDS4 returned empty course list");
@@ -162,14 +319,80 @@ async function fetchLiveData(): Promise<CourseData> {
 }
 
 // ─── Main loader with TTL cache + fallback ────────────────────────────────────
-async function getCourseData(): Promise<{ data: CourseData; source: string }> {
-  if (cachedData) {
-    return { data: cachedData, source: "snapshot" };
+async function getCurrentCourseData(): Promise<{ data: CourseData; source: string }> {
+  const now = Date.now();
+
+  if (cachedData && now - cacheTimestamp < CACHE_TTL_MS) {
+    return { data: cachedData, source: "cache" };
   }
 
-  const snapshot = await loadFallbackData();
-  cachedData = snapshot;
-  return { data: snapshot, source: "snapshot" };
+  try {
+    const live = await fetchLiveData();
+    cachedData = live;
+    cacheTimestamp = now;
+    return { data: live, source: "live" };
+  } catch (liveErr) {
+    console.warn(
+      "[courses] Live RDS4 fetch failed, trying fallback:",
+      liveErr instanceof Error ? liveErr.message : liveErr
+    );
+
+    try {
+      const fallback = await loadFallbackData();
+      cachedData = fallback;
+      cacheTimestamp = now;
+      return { data: fallback, source: "fallback" };
+    } catch (fallbackErr) {
+      console.warn(
+        "[courses] Fallback also failed:",
+        fallbackErr instanceof Error ? fallbackErr.message : fallbackErr
+      );
+
+      if (cachedData) {
+        return { data: cachedData, source: "stale-cache" };
+      }
+
+      throw new Error(
+        `Both live fetch and fallback failed. Live: ${liveErr instanceof Error ? liveErr.message : liveErr}. Fallback: ${fallbackErr instanceof Error ? fallbackErr.message : fallbackErr}`
+      );
+    }
+  }
+}
+
+async function getCourseData(requestedSemester?: string | null): Promise<{ data: CourseData; source: string }> {
+  const currentLabel = await getCurrentSemesterLabel();
+  const currentId = toSemesterId(currentLabel);
+  const availableSemesters = await getAvailableSemesters(currentLabel);
+
+  if (requestedSemester && requestedSemester !== currentId) {
+    const archived = await loadArchivedSemester(requestedSemester);
+    return {
+      data: {
+        ...archived,
+        meta: {
+          ...archived.meta,
+          semesterId: requestedSemester,
+          isArchived: true,
+          availableSemesters,
+        },
+      },
+      source: "archive",
+    };
+  }
+
+  const { data, source } = await getCurrentCourseData();
+  return {
+    data: {
+      ...data,
+      meta: {
+        ...data.meta,
+        semesterId: toSemesterId(data.meta.semester || currentLabel),
+        isArchived: false,
+        availableSemesters,
+      },
+    },
+    source,
+  };
 }
 
 // ─── Route Handler ────────────────────────────────────────────────────────────
@@ -179,8 +402,9 @@ export async function GET(request: Request): Promise<NextResponse> {
     const isCheck =
       url.searchParams.get("check") === "1" ||
       url.searchParams.get("meta") === "1";
+    const semesterParam = url.searchParams.get("semester");
 
-    const { data, source } = await getCourseData();
+    const { data, source } = await getCourseData(semesterParam);
 
     const payload = isCheck
       ? {
@@ -195,13 +419,10 @@ export async function GET(request: Request): Promise<NextResponse> {
         };
 
     const response = NextResponse.json(payload);
-
-    // Disable aggressive browser caching so semester updates immediately
     response.headers.set(
       "Cache-Control",
       "no-store, no-cache, must-revalidate, proxy-revalidate"
     );
-    // Custom header so we can debug which path was used
     response.headers.set("X-Data-Source", source);
 
     return response;

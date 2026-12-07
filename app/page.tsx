@@ -5,6 +5,13 @@ import { HelpModal } from "./components/HelpModal";
 import { OnlineVisitors } from "./components/OnlineVisitors";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { UpdateNotification } from "./components/UpdateNotification";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "./components/ui/dropdown-menu";
 import { useCourses } from "./context/CourseContext";
 import { useMemo, useState, useEffect } from "react";
 import { STORAGE_KEYS } from "./hooks/useTableState";
@@ -26,7 +33,7 @@ function GithubIcon({ className }: { className?: string }) {
 }
 
 export default function Home() {
-  const { data } = useCourses();
+  const { data, selectedSemester, setSemester, isRefreshing } = useCourses();
   const [showHelpModal, setShowHelpModal] = useState(false);
 
   // Auto show help modal on first visit
@@ -76,13 +83,55 @@ export default function Home() {
             <div className="flex items-center justify-center min-w-0">
               {data ? (
                 <div className="flex items-center gap-1.5 sm:gap-2 overflow-hidden">
-                  {/* Semester badge — hidden on xs */}
-                  <div className="hidden sm:inline-flex items-center gap-1.5 h-7 sm:h-8 rounded-lg bg-cyan-500/15 dark:bg-cyan-500/20 px-2.5 shrink-0">
-                    <svg className="h-3 w-3 text-cyan-600 dark:text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                    </svg>
-                    <span className="text-cyan-700 dark:text-cyan-300 font-medium text-xs whitespace-nowrap">{data.meta.semester}</span>
-                  </div>
+                  {/* Semester selector dropdown — hidden on xs */}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button
+                        type="button"
+                        disabled={isRefreshing}
+                        className="hidden sm:inline-flex items-center gap-1.5 h-7 sm:h-8 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 dark:bg-cyan-500/20 dark:hover:bg-cyan-500/30 px-2.5 shrink-0 cursor-pointer transition-colors disabled:opacity-70"
+                        title="Switch semester"
+                      >
+                        <svg className="h-3 w-3 text-cyan-600 dark:text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span className="text-cyan-700 dark:text-cyan-300 font-medium text-xs whitespace-nowrap">{data.meta.semester}</span>
+                        <svg className="h-3 w-3 text-cyan-600/80 dark:text-cyan-400/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="center">
+                      <DropdownMenuLabel>Semester</DropdownMenuLabel>
+                      {(data.meta.availableSemesters && data.meta.availableSemesters.length > 0
+                        ? data.meta.availableSemesters
+                        : [{ id: data.meta.semesterId || "spring-2027", label: data.meta.semester, isCurrent: true }]
+                      ).map((sem) => {
+                        const isActive = (selectedSemester || data.meta.semesterId) === sem.id;
+                        return (
+                          <DropdownMenuItem
+                            key={sem.id}
+                            onSelect={() => setSemester(sem.id)}
+                            className={isActive ? "bg-cyan-500/10 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300" : ""}
+                          >
+                            <span className="flex items-center gap-2">
+                              <span>{sem.label}</span>
+                              {!sem.isCurrent && (
+                                <span className="text-[10px] font-normal text-slate-400 dark:text-slate-500">
+                                  Archived
+                                </span>
+                              )}
+                            </span>
+                            {isActive && (
+                              <svg className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                              </svg>
+                            )}
+                          </DropdownMenuItem>
+                        );
+                      })}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                   {/* Stats pill */}
                   <div className="flex items-center gap-1.5 sm:gap-2 h-7 sm:h-8 rounded-lg bg-slate-100 dark:bg-slate-800/80 px-2 sm:px-2.5 text-[10px] sm:text-xs whitespace-nowrap shrink-0">
                     <span className="font-bold text-cyan-600 dark:text-cyan-400">{data.meta.uniqueCourses}</span>

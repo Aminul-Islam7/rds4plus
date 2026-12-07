@@ -7,6 +7,8 @@ import { CourseData } from "../types/course";
 interface CourseContextValue {
   /** The course data */
   data: CourseData | null;
+  /** Currently selected semester id */
+  selectedSemester: string | null;
   /** Whether data is loading */
   isLoading: boolean;
   /** Whether manual or background refresh is happening */
@@ -15,6 +17,8 @@ interface CourseContextValue {
   error: string | null;
   /** Refresh course data from server */
   refresh: () => Promise<void>;
+  /** Switch active semester */
+  setSemester: (semesterId: string) => Promise<void>;
 }
 
 const CourseContext = createContext<CourseContextValue | null>(null);
