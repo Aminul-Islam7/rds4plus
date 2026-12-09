@@ -3921,7 +3921,7 @@
     "Faculty": "OFK",
     "Time": "RA 08:00 AM - 09:30 AM",
     "Room": "SAC801A",
-    "Seats": "31",
+    "Seats": "32",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -33852,7 +33852,7 @@
     "Faculty": "AmTr",
     "Time": "ST 01:00 PM - 02:30 PM",
     "Room": "NAC205",
-    "Seats": "0",
+    "Seats": "2",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -33874,7 +33874,7 @@
     "Faculty": "AmTr",
     "Time": "ST 02:40 PM - 04:10 PM",
     "Room": "NAC204",
-    "Seats": "2",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
