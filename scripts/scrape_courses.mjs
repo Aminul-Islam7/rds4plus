@@ -174,7 +174,7 @@ async function scrapeWithPlaywright() {
 }
 
 // ─── Parse HTML table rows (regex fallback) ───────────────────────────────────
-function parseCoursesFromHTML(html) {
+export function parseCoursesFromHTML(html) {
   const courses = [];
 
   const semesterMatch = html.match(

@@ -30,14 +30,16 @@ jobs:
       - name: Run course scraper
         run: node scripts/scrape_courses.mjs
 
-      - name: Commit and push if changed
+      - name: Commit and push to data branch if changed
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin data
+          git checkout -B data origin/data
           git add data/response.json data/last_updated.json
           if git diff --staged --quiet; then
             echo "No changes in course data"
           else
             git commit -m "chore(data): update course data from RDS4 [skip ci] [vercel skip]"
-            git push
+            git push origin data
           fi

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "RDS4+ Local Sync Bridge",
+  "version": "1.0.0",
+  "description": "Automatically sends loaded RDS4 offered courses to your local RDS4+ sync script.",
+  "content_scripts": [
+    {
+      "matches": ["https://rds4.northsouth.edu/offered_courses*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}

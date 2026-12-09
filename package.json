@@ -6,7 +6,8 @@
     "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:manual": "node scripts/manual_sync.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.3",

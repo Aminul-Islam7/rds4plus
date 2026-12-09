@@ -12,8 +12,8 @@
 import { readFileSync, writeFileSync, mkdirSync, appendFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
-import { execSync } from "child_process";
 import { fetchRDS4Courses } from "./scrape_courses.mjs";
+import { fetchRemoteDataMetadata, pushDataToDataBranch } from "./git_data_sync.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -42,25 +42,9 @@ function log(msg) {
   } catch {}
 }
 
-function runGit(cmd) {
-  return execSync(cmd, {
-    cwd: PROJECT_ROOT,
-    encoding: "utf-8",
-    stdio: ["pipe", "pipe", "pipe"],
-  }).trim();
-}
-
 async function fetchRemoteMetadata() {
   try {
-    const url = `https://raw.githubusercontent.com/Aminul-Islam7/rds4plus/main/data/last_updated.json?_t=${Date.now()}`;
-    const res = await fetch(url, {
-      cache: "no-store",
-      headers: { "Cache-Control": "no-cache" },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (res.ok) {
-      return await res.json();
-    }
+    return await fetchRemoteDataMetadata();
   } catch (err) {
     log(`⚠️ Remote metadata fetch error: ${err.message}`);
   }
@@ -157,35 +141,17 @@ async function syncCycle() {
   writeFileSync(responsePath, newCoursesJson, "utf-8");
   writeFileSync(lastUpdatedPath, JSON.stringify(lastUpdatedData, null, 2), "utf-8");
 
-  // Push to Git
+  // Push to Git (`data` branch — never triggers Vercel deployments)
   try {
-    log("📝 Staging updated data...");
-    runGit("git add data/response.json data/last_updated.json");
-
-    log("📥 Pulling latest remote changes...");
-    runGit("git pull --rebase --autostash origin main");
-    runGit("git add data/response.json data/last_updated.json");
-
-    let status = "";
-    try {
-      status = runGit("git diff --staged --name-only");
-    } catch {}
-
-    if (!status) {
-      log("ℹ️ No git changes after rebase. Server already has this data.");
+    log("🚀 Pushing updated data to origin/data...");
+    const pushed = pushDataToDataBranch(PROJECT_ROOT, { responsePath, lastUpdatedPath });
+    if (!pushed) {
+      log("ℹ️ No git changes on data branch.");
       return;
     }
-
-    runGit('git -c user.name="Aminul-Islam-Fardin" -c user.email="stephantagodj@gmail.com" commit -m "chore(data): sync latest RDS4 course data [skip ci] [vercel skip]"');
-    log("🚀 Pushing to GitHub main...");
-    runGit("git push origin main");
-    log(`🎉 Successfully updated server with ${courses.length} courses! (Scraped at ${scrapedTime})`);
+    log(`🎉 Successfully updated data branch with ${courses.length} courses! (Scraped at ${scrapedTime})`);
   } catch (gitErr) {
     log(`❌ Git sync error: ${gitErr.message}`);
-    // If rebase in progress, abort to keep working tree clean
-    try {
-      runGit("git rebase --abort");
-    } catch {}
   }
 }
 

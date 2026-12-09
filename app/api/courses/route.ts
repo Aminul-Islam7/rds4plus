@@ -165,7 +165,7 @@ async function loadFallbackData(): Promise<CourseData> {
   // Check GitHub raw for newer scrape (important on Vercel between deployments)
   try {
     const ghLuRes = await fetch(
-      `https://raw.githubusercontent.com/Aminul-Islam7/rds4plus/main/data/last_updated.json?_t=${Date.now()}`,
+      `https://raw.githubusercontent.com/Aminul-Islam7/rds4plus/data/data/last_updated.json?_t=${Date.now()}`,
       {
         cache: "no-store",
         headers: { "User-Agent": "Mozilla/5.0 RDS4Plus" },
@@ -179,7 +179,7 @@ async function loadFallbackData(): Promise<CourseData> {
 
       if (ghIso >= localIso || !localData) {
         const ghDataRes = await fetch(
-          `https://raw.githubusercontent.com/Aminul-Islam7/rds4plus/main/data/response.json?_t=${Date.now()}`,
+          `https://raw.githubusercontent.com/Aminul-Islam7/rds4plus/data/data/response.json?_t=${Date.now()}`,
           {
             cache: "no-store",
             headers: { "User-Agent": "Mozilla/5.0 RDS4Plus" },
