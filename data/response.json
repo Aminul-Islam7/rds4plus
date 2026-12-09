@@ -15878,7 +15878,7 @@
     "Faculty": "MnA2",
     "Time": "RA 02:40 PM - 04:10 PM",
     "Room": "NAC413",
-    "Seats": "1",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -15889,7 +15889,7 @@
     "Faculty": "MCw",
     "Time": "ST 11:20 AM - 12:50 PM",
     "Room": "NAC402",
-    "Seats": "0",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -43378,7 +43378,7 @@
     "Faculty": "ZBM",
     "Time": "ST 04:20 PM - 05:50 PM",
     "Room": "SAC203",
-    "Seats": "9",
+    "Seats": "8",
     "Semester": "",
     "Prediction": "",
     "Records": ""
