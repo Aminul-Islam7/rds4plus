@@ -6022,7 +6022,7 @@
     "Faculty": "FSB",
     "Time": "ST 04:20 PM - 05:50 PM",
     "Room": "NAC204",
-    "Seats": "29",
+    "Seats": "28",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -8288,7 +8288,7 @@
     "Faculty": "Nmr",
     "Time": "R 01:00 PM - 04:10 PM",
     "Room": "B118",
-    "Seats": "12",
+    "Seats": "13",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -8838,7 +8838,7 @@
     "Faculty": "NZU",
     "Time": "M 11:20 AM - 02:30 PM",
     "Room": "NTR201",
-    "Seats": "2",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -8849,7 +8849,7 @@
     "Faculty": "Nzu",
     "Time": "W 11:20 AM - 02:30 PM",
     "Room": "NTR201",
-    "Seats": "1",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -8893,7 +8893,7 @@
     "Faculty": "MFQ",
     "Time": "R 09:40 AM - 12:50 PM",
     "Room": "LIB601",
-    "Seats": "5",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -8904,7 +8904,7 @@
     "Faculty": "MFQ",
     "Time": "R 01:00 PM - 04:10 PM",
     "Room": "LAB6",
-    "Seats": "5",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -9014,7 +9014,7 @@
     "Faculty": "NEM",
     "Time": "MW 11:20 AM - 12:50 PM",
     "Room": "NAC991",
-    "Seats": "1",
+    "Seats": "2",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -9157,7 +9157,7 @@
     "Faculty": "Nmr",
     "Time": "MW 11:20 AM - 12:50 PM",
     "Room": "SAC313",
-    "Seats": "2",
+    "Seats": "3",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -10433,7 +10433,7 @@
     "Faculty": "TBA",
     "Time": "R 11:20 AM - 02:20 PM",
     "Room": "SAC415B_V",
-    "Seats": "9",
+    "Seats": "8",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -18199,7 +18199,7 @@
     "Faculty": "FQC",
     "Time": "MW 04:20 PM - 05:50 PM",
     "Room": "NAC1077",
-    "Seats": "0",
+    "Seats": "2",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -18210,7 +18210,7 @@
     "Faculty": "FKr",
     "Time": "MW 04:20 PM - 05:50 PM",
     "Room": "SAC311",
-    "Seats": "12",
+    "Seats": "10",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -18232,7 +18232,7 @@
     "Faculty": "FQC",
     "Time": "M 08:00 AM - 11:10 AM",
     "Room": "LIB607",
-    "Seats": "0",
+    "Seats": "2",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -18243,7 +18243,7 @@
     "Faculty": "FKr",
     "Time": "R 08:00 AM - 11:10 AM",
     "Room": "LIB606",
-    "Seats": "12",
+    "Seats": "10",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -21147,7 +21147,7 @@
     "Faculty": "AtB",
     "Time": "ST 09:40 AM - 11:10 AM",
     "Room": "NAC302",
-    "Seats": "38",
+    "Seats": "37",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -26163,7 +26163,7 @@
     "Faculty": "FQC",
     "Time": "MW 04:20 PM - 05:50 PM",
     "Room": "NAC1077",
-    "Seats": "0",
+    "Seats": "2",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -26174,7 +26174,7 @@
     "Faculty": "FKr",
     "Time": "MW 04:20 PM - 05:50 PM",
     "Room": "SAC311",
-    "Seats": "12",
+    "Seats": "10",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -26196,7 +26196,7 @@
     "Faculty": "FQC",
     "Time": "M 08:00 AM - 11:10 AM",
     "Room": "LIB607",
-    "Seats": "0",
+    "Seats": "2",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -26207,7 +26207,7 @@
     "Faculty": "FKr",
     "Time": "R 08:00 AM - 11:10 AM",
     "Room": "LIB606",
-    "Seats": "12",
+    "Seats": "10",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -28022,7 +28022,7 @@
     "Faculty": "HAS",
     "Time": "MW 11:20 AM - 12:50 PM",
     "Room": "NAC411",
-    "Seats": "15",
+    "Seats": "14",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -28066,7 +28066,7 @@
     "Faculty": "Sys",
     "Time": "ST 09:40 AM - 11:10 AM",
     "Room": "NAC411",
-    "Seats": "20",
+    "Seats": "21",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -28506,7 +28506,7 @@
     "Faculty": "ASZ",
     "Time": "MW 01:00 PM - 02:30 PM",
     "Room": "NAC991",
-    "Seats": "25",
+    "Seats": "24",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -28517,7 +28517,7 @@
     "Faculty": "ABP1",
     "Time": "ST 06:00 PM - 07:30 PM",
     "Room": "NTR1001",
-    "Seats": "51",
+    "Seats": "50",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -28539,7 +28539,7 @@
     "Faculty": "MdI1",
     "Time": "RA 09:40 AM - 11:10 AM",
     "Room": "NAC311",
-    "Seats": "50",
+    "Seats": "49",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -28550,7 +28550,7 @@
     "Faculty": "ABP1",
     "Time": "ST 04:20 PM - 05:50 PM",
     "Room": "NAC415",
-    "Seats": "32",
+    "Seats": "34",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -29595,7 +29595,7 @@
     "Faculty": "SSA1",
     "Time": "RA 02:40 PM - 04:10 PM",
     "Room": "NAC506",
-    "Seats": "38",
+    "Seats": "37",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -29606,7 +29606,7 @@
     "Faculty": "SSA1",
     "Time": "RA 04:20 PM - 05:50 PM",
     "Room": "NAC209",
-    "Seats": "39",
+    "Seats": "40",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -30299,7 +30299,7 @@
     "Faculty": "RGC",
     "Time": "MW 02:40 PM - 04:10 PM",
     "Room": "NAC315",
-    "Seats": "3",
+    "Seats": "2",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -30805,7 +30805,7 @@
     "Faculty": "RGC",
     "Time": "MW 02:40 PM - 04:10 PM",
     "Room": "NAC315",
-    "Seats": "3",
+    "Seats": "2",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -31421,7 +31421,7 @@
     "Faculty": "LSA",
     "Time": "RA 02:40 PM - 04:10 PM",
     "Room": "NAC621",
-    "Seats": "32",
+    "Seats": "33",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -34600,7 +34600,7 @@
     "Faculty": "FHO",
     "Time": "ST 01:00 PM - 02:30 PM",
     "Room": "SAC405",
-    "Seats": "25",
+    "Seats": "24",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -37603,7 +37603,7 @@
     "Faculty": "SYK",
     "Time": "S 01:00 PM - 02:30 PM",
     "Room": "SAC411_V",
-    "Seats": "19",
+    "Seats": "18",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -43048,7 +43048,7 @@
     "Faculty": "RRI",
     "Time": "RA 09:40 AM - 11:10 AM",
     "Room": "SAC315",
-    "Seats": "0",
+    "Seats": "2",
     "Semester": "",
     "Prediction": "",
     "Records": ""
