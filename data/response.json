@@ -8662,7 +8662,7 @@
     "Faculty": "TTA",
     "Time": "S 02:40 PM - 05:50 PM",
     "Room": "B115",
-    "Seats": "0",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -10048,7 +10048,7 @@
     "Faculty": "MMR3",
     "Time": "A 08:00 AM - 11:00 AM",
     "Room": "SAC409_V",
-    "Seats": "0",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -10114,7 +10114,7 @@
     "Faculty": "MEH",
     "Time": "R 08:00 AM - 11:00 AM",
     "Room": "SAC409_V",
-    "Seats": "4",
+    "Seats": "3",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -43499,7 +43499,7 @@
     "Faculty": "HrR",
     "Time": "S 08:00 AM - 11:10 AM",
     "Room": "SAC512",
-    "Seats": "0",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -43554,7 +43554,7 @@
     "Faculty": "SCG",
     "Time": "T 08:00 AM - 11:10 AM",
     "Room": "SAC514",
-    "Seats": "1",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
