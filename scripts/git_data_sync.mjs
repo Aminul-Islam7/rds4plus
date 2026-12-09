@@ -43,7 +43,7 @@ export function pushDataToDataBranch(projectRoot, { responsePath, lastUpdatedPat
   try {
     runGit(`git fetch origin ${DATA_BRANCH}`, projectRoot);
     const parentSha = runGit("git rev-parse FETCH_HEAD", projectRoot);
-    const parentTree = runGit(`git rev-parse ${parentSha}^{tree}`, projectRoot);
+    const parentTree = runGit(`git show -s --format=%T ${parentSha}`, projectRoot);
 
     const responseBlob = runGit(`git hash-object -w "${responsePath}"`, projectRoot);
     const metaBlob = runGit(`git hash-object -w "${lastUpdatedPath}"`, projectRoot);
