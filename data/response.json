@@ -14828,6 +14828,17 @@
     "Records": ""
   },
   {
+    "Course": "DEV567",
+    "Section": "1",
+    "Faculty": "NZM1",
+    "Time": "F 03:00 PM - 06:00 PM",
+    "Room": "NAC401",
+    "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
     "Course": "DEV570",
     "Section": "1",
     "Faculty": "SaKn",
@@ -14845,6 +14856,17 @@
     "Time": "A 07:00 PM - 10:10 PM",
     "Room": "NAC410",
     "Seats": "45",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "DEV572",
+    "Section": "2",
+    "Faculty": "NZM1",
+    "Time": "R 07:00 PM - 10:10 PM",
+    "Room": "NAC401",
+    "Seats": "40",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -31527,6 +31549,17 @@
   },
   {
     "Course": "MAT116",
+    "Section": "8",
+    "Faculty": "HHS",
+    "Time": "ST 06:00 PM - 07:30 PM",
+    "Room": "NAC406",
+    "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "MAT116",
     "Section": "9",
     "Faculty": "MRM2",
     "Time": "RA 01:00 PM - 02:30 PM",
@@ -31576,6 +31609,17 @@
     "Time": "RA 06:00 PM - 07:30 PM",
     "Room": "NAC301",
     "Seats": "0",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "MAT116",
+    "Section": "17",
+    "Faculty": "HHS",
+    "Time": "ST 04:20 PM - 05:50 PM",
+    "Room": "NAC992",
+    "Seats": "40",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -31785,6 +31829,28 @@
     "Time": "RA 06:00 PM - 07:30 PM",
     "Room": "NAC313",
     "Seats": "33",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "MAT120",
+    "Section": "10",
+    "Faculty": "ALQ",
+    "Time": "ST 04:20 PM - 05:50 PM",
+    "Room": "SAC209",
+    "Seats": "35",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "MAT120",
+    "Section": "11",
+    "Faculty": "ALQ",
+    "Time": "ST 06:00 PM - 07:30 PM",
+    "Room": "NAC205",
+    "Seats": "40",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -32319,6 +32385,17 @@
   },
   {
     "Course": "MAT130",
+    "Section": "13",
+    "Faculty": "ALQ",
+    "Time": "MW 04:20 PM - 05:50 PM",
+    "Room": "NAC991",
+    "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "MAT130",
     "Section": "14",
     "Faculty": "ALQ",
     "Time": "RA 11:20 AM - 12:50 PM",
@@ -32726,6 +32803,17 @@
   },
   {
     "Course": "MAT361",
+    "Section": "3",
+    "Faculty": "HHS",
+    "Time": "MW 04:20 PM - 05:50 PM",
+    "Room": "NAC1079",
+    "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "MAT361",
     "Section": "4",
     "Faculty": "HHS",
     "Time": "MW 01:00 PM - 02:30 PM",
@@ -32830,6 +32918,17 @@
     "Time": "RA 11:20 AM - 12:50 PM",
     "Room": "SAC211",
     "Seats": "0",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "MAT361",
+    "Section": "14",
+    "Faculty": "HHS",
+    "Time": "MW 06:00 PM - 07:30 PM",
+    "Room": "NAC407",
+    "Seats": "40",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -37274,6 +37373,17 @@
     "Time": "RA 09:40 AM - 11:10 AM",
     "Room": "NAC619A",
     "Seats": "0",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "MKT460",
+    "Section": "8",
+    "Faculty": "MBT",
+    "Time": "MW 06:00 PM - 07:30 PM",
+    "Room": "NAC406",
+    "Seats": "40",
     "Semester": "",
     "Prediction": "",
     "Records": ""
