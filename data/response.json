@@ -27,7 +27,7 @@
     "Faculty": "FI",
     "Time": "ST 02:40 PM - 04:10 PM",
     "Room": "NAC206",
-    "Seats": "0",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -11016,7 +11016,7 @@
     "Faculty": "FTH",
     "Time": "MW 09:40 AM - 11:10 AM",
     "Room": "LIB602",
-    "Seats": "4",
+    "Seats": "5",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -11236,7 +11236,7 @@
     "Faculty": "FTH",
     "Time": "MW 11:20 AM - 12:50 PM",
     "Room": "LIB610",
-    "Seats": "7",
+    "Seats": "8",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -22797,7 +22797,7 @@
     "Faculty": "SZn",
     "Time": "MW 08:00 AM - 09:30 AM",
     "Room": "NAC412",
-    "Seats": "5",
+    "Seats": "4",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -33566,7 +33566,7 @@
     "Faculty": "SSH2",
     "Time": "ST 08:00 AM - 09:30 AM",
     "Room": "NAC604",
-    "Seats": "30",
+    "Seats": "29",
     "Semester": "",
     "Prediction": "",
     "Records": ""
