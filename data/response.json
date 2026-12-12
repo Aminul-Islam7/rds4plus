@@ -19354,7 +19354,7 @@
     "Faculty": "Aqu",
     "Time": "ST 09:40 AM - 11:10 AM",
     "Room": "SAC207",
-    "Seats": "0",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -19365,7 +19365,7 @@
     "Faculty": "Aqu",
     "Time": "ST 11:20 AM - 12:50 PM",
     "Room": "SAC207",
-    "Seats": "0",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -19376,7 +19376,7 @@
     "Faculty": "NqH",
     "Time": "ST 08:00 AM - 09:30 AM",
     "Room": "SAC316",
-    "Seats": "0",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -19387,7 +19387,7 @@
     "Faculty": "Aqu",
     "Time": "M 11:20 AM - 02:30 PM",
     "Room": "SAC501",
-    "Seats": "6",
+    "Seats": "7",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -19398,7 +19398,7 @@
     "Faculty": "Aqu",
     "Time": "W 11:20 AM - 02:30 PM",
     "Room": "SAC501",
-    "Seats": "12",
+    "Seats": "13",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -19409,7 +19409,7 @@
     "Faculty": "NqH",
     "Time": "S 02:40 PM - 05:50 PM",
     "Room": "SAC501",
-    "Seats": "6",
+    "Seats": "7",
     "Semester": "",
     "Prediction": "",
     "Records": ""
