@@ -24689,7 +24689,7 @@
     "Faculty": "NAKN",
     "Time": "ST 09:40 AM - 11:10 AM",
     "Room": "SAC314",
-    "Seats": "0",
+    "Seats": "5",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -24700,7 +24700,7 @@
     "Faculty": "NAKN",
     "Time": "ST 01:00 PM - 02:30 PM",
     "Room": "SAC204",
-    "Seats": "0",
+    "Seats": "5",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -24711,7 +24711,7 @@
     "Faculty": "NAKN",
     "Time": "MW 02:40 PM - 04:10 PM",
     "Room": "SAC312",
-    "Seats": "0",
+    "Seats": "5",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -24788,7 +24788,7 @@
     "Faculty": "KYH",
     "Time": "RA 01:00 PM - 02:30 PM",
     "Room": "SAC305",
-    "Seats": "0",
+    "Seats": "3",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -24799,7 +24799,7 @@
     "Faculty": "KYH",
     "Time": "RA 02:40 PM - 04:10 PM",
     "Room": "SAC312",
-    "Seats": "0",
+    "Seats": "3",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -24810,7 +24810,7 @@
     "Faculty": "KYH",
     "Time": "RA 04:20 PM - 05:50 PM",
     "Room": "SAC205",
-    "Seats": "0",
+    "Seats": "3",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -25522,7 +25522,7 @@
   {
     "Course": "ENV624",
     "Section": "1",
-    "Faculty": "ASUH",
+    "Faculty": "GWC",
     "Time": "M 07:00 PM - 10:10 PM",
     "Room": "SAC314",
     "Seats": "20",
