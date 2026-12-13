@@ -3866,7 +3866,7 @@
     "Faculty": "HIM",
     "Time": "RA 09:40 AM - 11:10 AM",
     "Room": "NAC619",
-    "Seats": "2",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -5307,7 +5307,7 @@
     "Faculty": "TQU",
     "Time": "ST 02:40 PM - 04:10 PM",
     "Room": "NAC208",
-    "Seats": "0",
+    "Seats": "1",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -5428,7 +5428,7 @@
     "Faculty": "APZ",
     "Time": "RA 08:00 AM - 09:30 AM",
     "Room": "NAC602",
-    "Seats": "1",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -10345,7 +10345,7 @@
     "Faculty": "ADP",
     "Time": "RA 09:40 AM - 11:10 AM",
     "Room": "OAT601",
-    "Seats": "53",
+    "Seats": "52",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -10356,7 +10356,7 @@
     "Faculty": "ADP",
     "Time": "RA 08:00 AM - 09:30 AM",
     "Room": "SAC404",
-    "Seats": "29",
+    "Seats": "30",
     "Semester": "",
     "Prediction": "",
     "Records": ""
