@@ -3877,7 +3877,7 @@
     "Faculty": "HIM",
     "Time": "RA 01:00 PM - 02:30 PM",
     "Room": "NAC619",
-    "Seats": "15",
+    "Seats": "14",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -7562,7 +7562,7 @@
     "Faculty": "MAU3",
     "Time": "A 07:00 PM - 10:10 PM",
     "Room": "NAC513",
-    "Seats": "21",
+    "Seats": "20",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -16307,7 +16307,7 @@
     "Faculty": "MMDR",
     "Time": "MW 08:00 AM - 09:30 AM",
     "Room": "NAC403",
-    "Seats": "1",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -24513,7 +24513,7 @@
     "Faculty": "SSm1",
     "Time": "ST 08:00 AM - 09:30 AM",
     "Room": "SAC726",
-    "Seats": "3",
+    "Seats": "4",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -24590,7 +24590,7 @@
     "Faculty": "AHMN",
     "Time": "MW 11:20 AM - 12:50 PM",
     "Room": "SAC726_V",
-    "Seats": "1",
+    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -25052,7 +25052,7 @@
     "Faculty": "MRKn",
     "Time": "RA 04:20 PM - 05:50 PM",
     "Room": "NAC311",
-    "Seats": "5",
+    "Seats": "4",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -25295,17 +25295,6 @@
     "Time": "MW 06:00 PM - 07:30 PM",
     "Room": "NAC408",
     "Seats": "5",
-    "Semester": "",
-    "Prediction": "",
-    "Records": ""
-  },
-  {
-    "Course": "ENV432",
-    "Section": "1",
-    "Faculty": "LIZN",
-    "Time": "ST 04:20 PM - 05:50 PM",
-    "Room": "SAC205",
-    "Seats": "0",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -33841,7 +33830,7 @@
     "Faculty": "ShH",
     "Time": "MW 01:00 PM - 02:30 PM",
     "Room": "NAC502",
-    "Seats": "17",
+    "Seats": "16",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -45875,7 +45864,7 @@
     "Faculty": "MBHN",
     "Time": "S 08:00 AM - 09:30 AM",
     "Room": "NAC201",
-    "Seats": "13",
+    "Seats": "14",
     "Semester": "",
     "Prediction": "",
     "Records": ""
