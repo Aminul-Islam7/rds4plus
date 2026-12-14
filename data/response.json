@@ -18580,6 +18580,17 @@
   },
   {
     "Course": "EEE241",
+    "Section": "4",
+    "Faculty": "ABO",
+    "Time": "ST 04:20 PM - 05:50 PM",
+    "Room": "NAC991",
+    "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "EEE241",
     "Section": "5",
     "Faculty": "MFy",
     "Time": "RA 11:20 AM - 12:50 PM",
@@ -18629,6 +18640,17 @@
     "Time": "T 11:20 AM - 02:30 PM",
     "Room": "SAC506",
     "Seats": "5",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "EEE241L",
+    "Section": "4",
+    "Faculty": "ABO",
+    "Time": "R 11:20 AM - 02:30 PM",
+    "Room": "SAC506",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
@@ -26841,6 +26863,17 @@
   },
   {
     "Course": "ETE241",
+    "Section": "4",
+    "Faculty": "ABO",
+    "Time": "ST 04:20 PM - 05:50 PM",
+    "Room": "NAC991",
+    "Seats": "40",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "ETE241",
     "Section": "5",
     "Faculty": "MFy",
     "Time": "RA 11:20 AM - 12:50 PM",
@@ -26890,6 +26923,17 @@
     "Time": "T 11:20 AM - 02:30 PM",
     "Room": "SAC506",
     "Seats": "5",
+    "Semester": "",
+    "Prediction": "",
+    "Records": ""
+  },
+  {
+    "Course": "ETE241L",
+    "Section": "4",
+    "Faculty": "ABO",
+    "Time": "R 11:20 AM - 02:30 PM",
+    "Room": "SAC506",
+    "Seats": "35",
     "Semester": "",
     "Prediction": "",
     "Records": ""
