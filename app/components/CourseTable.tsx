@@ -642,7 +642,11 @@ function FilterBar({ tableState, totalCount, filteredCount, displayedCount, last
 							<div className="flex flex-wrap items-center gap-1.5">
 								<span>Last updated:</span>
 								<span className="text-slate-800 dark:text-slate-300 font-medium">{lastUpdated}</span>
-								{data?.meta.isArchived && <span className="text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">(Archived)</span>}
+								{data?.meta.isArchived ? (
+									<span className="text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">(Archived)</span>
+								) : (
+									<span className="text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">(Sync Paused)</span>
+								)}
 							</div>
 						</div>
 					) : (
